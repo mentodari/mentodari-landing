@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mentodari — 현직자의 경험이 당신의 방향이 됩니다</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #1D9E75;
+  --teal2: #5DCAA5;
+  --dark: #0D1F13;
+  --cream: #F8F7F2;
+  --gray: #6B6B6B;
+  --border: #E8E6DF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(248,247,242,0.95);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.logo { font-size: 22px; font-weight: 700; color: var(--dark); }
+.logo span { color: var(--teal); }
+
+.nav-btns { display: flex; gap: 10px; }
+
+.btn-outline {
+  padding: 8px 18px; border-radius: 24px;
+  border: 1.5px solid var(--teal); color: var(--teal);
+  background: transparent; font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.btn-outline:hover { background: var(--teal); color: white; }
+
+.btn-fill {
+  padding: 8px 18px; border-radius: 24px;
+  background: var(--teal); color: white;
+  font-size: 13px; font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: none; cursor: pointer; transition: all .2s;
+}
+.btn-fill:hover { background: #158a64; }
+
+.hero {
+  padding: 80px 48px 72px;
+  background: white;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(29,158,117,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(29,158,117,0.08); border: 1px solid rgba(29,158,117,0.2);
+  border-radius: 24px; padding: 6px 16px; margin-bottom: 28px;
+  font-size: 12px; color: var(--teal); font-weight: 500;
+}
+
+.tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900; line-height: 1.25;
+  color: var(--dark); margin-bottom: 20px;
+}
+
+.hero h1 em { color: var(--teal); font-style: normal; }
+
+.hero p {
+  font-size: 16px; color: var(--gray);
+  line-height: 1.8; margin-bottom: 36px;
+  max-width: 500px; margin-left: auto; margin-right: auto;
+}
+
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+
+.cta-main {
+  padding: 14px 32px; border-radius: 32px;
+  background: var(--teal); color: white;
+  font-size: 15px; font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: none; cursor: pointer; transition: all .2s;
+  box-shadow: 0 4px 20px rgba(29,158,117,0.25);
+}
+.cta-main:hover { background: #158a64; transform: translateY(-2px); }
+
+.cta-sub {
+  padding: 14px 32px; border-radius: 32px;
+  background: transparent; color: var(--dark);
+  font-size: 15px; font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: 1.5px solid var(--border); cursor: pointer; transition: all .2s;
+}
+.cta-sub:hover { border-color: var(--teal); color: var(--teal); }
+
+.stats {
+  display: flex; gap: 0; justify-content: center;
+  border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; max-width: 560px; margin: 0 auto;
+  background: var(--cream);
+}
+
+.stat {
+  flex: 1; padding: 20px 24px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+
+.stat-num { font-size: 26px; font-weight: 700; color: var(--teal); }
+.stat-label { font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+.section { padding: 72px 48px; }
+.section.alt { background: white; }
+
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-label { font-size: 11px; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+.section-title { font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--dark); line-height: 1.3; }
+.section-title em { color: var(--teal); font-style: normal; }
+.section-desc { font-size: 15px; color: var(--gray); margin-top: 12px; line-height: 1.7; }
+
+.cards {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; max-width: 900px; margin: 0 auto;
+}
+
+.card {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px; transition: all .25s;
+}
+.card:hover { border-color: var(--teal2); box-shadow: 0 4px 24px rgba(29,158,117,0.1); transform: translateY(-3px); }
+
+.card-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--teal); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; margin-bottom: 16px;
+}
+
+.card h3 { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+.card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+.card-badge {
+  display: inline-block; margin-top: 12px;
+  padding: 3px 10px; border-radius: 10px;
+  font-size: 11px; background: rgba(29,158,117,0.1); color: var(--teal); font-weight: 500;
+}
+
+.cta-bottom {
+  padding: 72px 48px; text-align: center;
+  background: var(--dark); color: white;
+}
+
+.cta-bottom h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 700; margin-bottom: 16px; }
+.cta-bottom h2 em { color: var(--teal2); font-style: normal; }
+.cta-bottom p { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 36px; }
+
+.cta-bottom-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.cta-dark-main {
+  padding: 14px 32px; border-radius: 32px;
+  background: var(--teal); color: white;
+  font-size: 15px; font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: none; cursor: pointer; transition: all .2s;
+}
+.cta-dark-main:hover { background: var(--teal2); }
+
+.cta-dark-sub {
+  padding: 14px 32px; border-radius: 32px;
+  background: transparent; color: rgba(255,255,255,0.8);
+  font-size: 15px; font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: all .2s;
+}
+.cta-dark-sub:hover { border-color: var(--teal2); color: var(--teal2); }
+
+footer {
+  padding: 24px 48px;
+  background: var(--dark);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+}
+
+.footer-logo { font-size: 16px; font-weight: 700; color: white; }
+.footer-logo span { color: var(--teal2); }
+
+@media(max-width:768px) {
+  nav { padding: 16px 20px; }
+  nav .logo { font-size: 18px; }
+  .hero { padding: 60px 20px 52px; }
+  .section { padding: 52px 20px; }
+  .cards { grid-template-columns: 1fr; }
+  .stats { flex-direction: column; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); }
+  .stat:last-child { border-bottom: none; }
+  footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+  .cta-bottom { padding: 52px 20px; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .cta-bottom-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">mento<span>dari</span></div>
+  <div class="nav-btns">
+    <button class="btn-outline" onclick="window.open('https://forms.gle/ZyEYkD87R7vTrVEx6')">멘토 등록</button>
+    <button class="btn-fill" onclick="window.open('https://forms.gle/WDDLu5jM3jAwSMQp6')">멘티 사전 등록</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">
+    <div class="tag-dot"></div>
+    2026 상반기 베타 오픈 예정
+  </div>
+  <h1>현직자의 경험이<br><em>당신의 방향</em>이 됩니다</h1>
+  <p>공채가 사라진 시대, 수시채용에서 살아남으려면<br>검증된 현직자의 인사이트가 필요합니다.</p>
+  <div class="hero-btns">
+    <button class="cta-main" onclick="window.open('https://forms.gle/WDDLu5jM3jAwSMQp6')">멘티 사전 등록하기 →</button>
+    <button class="cta-sub" onclick="window.open('https://forms.gle/ZyEYkD87R7vTrVEx6')">현직자 멘토로 참여하기</button>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">3단계</div>
+      <div class="stat-label">현직자 검증</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">72.4%</div>
+      <div class="stat-label">수시채용 비율</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1:1</div>
+      <div class="stat-label">현직자 직접 연결</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="section-header">
+    <div class="section-label">VERIFICATION</div>
+    <h2 class="section-title">아무나 멘토가 될 수 없어요</h2>
+    <p class="section-desc">3단계 검증으로 진짜 현직자만 멘토로 활동합니다</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>기업 이메일 인증</h3>
+      <p>기업 도메인 이메일로 현직 여부를 자동 확인. 퇴직 시 즉시 차단됩니다.</p>
+      <span class="card-badge">30초</span>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>건강보험 확인서</h3>
+      <p>4대보험 기반 정부 공식 문서. 위조가 사실상 불가능한 가장 강력한 증명.</p>
+      <span class="card-badge">2분</span>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>인증 멘토 배지</h3>
+      <p>추가 서류 제출 시 배지 부여 + 검색 최상단 노출. 강제가 아닌 인센티브.</p>
+      <span class="card-badge">선택</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <h2>지금 바로 <em>사전 등록</em>하세요</h2>
+  <p>베타 오픈 시 가장 먼저 초대 + 첫 세션 30% 할인 쿠폰</p>
+  <div class="cta-bottom-btns">
+    <button class="cta-dark-main" onclick="window.open('https://forms.gle/WDDLu5jM3jAwSMQp6')">멘티 사전 등록하기 →</button>
+    <button class="cta-dark-sub" onclick="window.open('https://forms.gle/ZyEYkD87R7vTrVEx6')">현직자 멘토로 참여하기</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">mento<span>dari</span></div>
+  <div>mentodari.com · admin@mentodari.com</div>
+  <div>© 2026 mentodari</div>
+</footer>
+
+</body>
+</html>
